@@ -35,6 +35,56 @@ const DraggableWrapper = () => {
   );
 };
 
+const DraggableWrapperWithId = ({ draggableId }: { draggableId?: string }) => {
+  const targetRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div>
+      <div
+        ref={targetRef}
+        data-testid="draggable-element"
+        style={{
+          position: "absolute",
+          top: "100px",
+          left: "50px",
+          width: "100px",
+          height: "100px",
+        }}
+      >
+        Drag me
+      </div>
+      <Draggable targetRef={targetRef} draggableId={draggableId} />
+    </div>
+  );
+};
+
+const DraggableWrapperWithCallback = ({
+  onDragStateChange,
+}: {
+  onDragStateChange?: (wasDragged: boolean) => void;
+}) => {
+  const targetRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <div>
+      <div
+        ref={targetRef}
+        data-testid="draggable-element"
+        style={{
+          position: "absolute",
+          top: "100px",
+          left: "50px",
+          width: "100px",
+          height: "100px",
+        }}
+      >
+        Drag me
+      </div>
+      <Draggable targetRef={targetRef} onDragStateChange={onDragStateChange} />
+    </div>
+  );
+};
+
 describe("Draggable", () => {
   test("renders the component successfully", () => {
     const { container } = render(<DraggableWrapper />);
@@ -145,33 +195,6 @@ describe("Draggable with LocalStorage", () => {
     localStorage.clear();
   });
 
-  const DraggableWrapperWithId = ({
-    draggableId,
-  }: {
-    draggableId?: string;
-  }) => {
-    const targetRef = useRef<HTMLDivElement>(null);
-
-    return (
-      <div>
-        <div
-          ref={targetRef}
-          data-testid="draggable-element"
-          style={{
-            position: "absolute",
-            top: "100px",
-            left: "50px",
-            width: "100px",
-            height: "100px",
-          }}
-        >
-          Drag me
-        </div>
-        <Draggable targetRef={targetRef} draggableId={draggableId} />
-      </div>
-    );
-  };
-
   test("saves position to LocalStorage when draggableId is specified and dragging ends", () => {
     const { getByTestId } = render(
       <DraggableWrapperWithId draggableId="test-draggable" />,
@@ -275,36 +298,6 @@ describe("Draggable with LocalStorage", () => {
 });
 
 describe("Draggable with onDragStateChange callback", () => {
-  const DraggableWrapperWithCallback = ({
-    onDragStateChange,
-  }: {
-    onDragStateChange?: (wasDragged: boolean) => void;
-  }) => {
-    const targetRef = useRef<HTMLDivElement>(null);
-
-    return (
-      <div>
-        <div
-          ref={targetRef}
-          data-testid="draggable-element"
-          style={{
-            position: "absolute",
-            top: "100px",
-            left: "50px",
-            width: "100px",
-            height: "100px",
-          }}
-        >
-          Drag me
-        </div>
-        <Draggable
-          targetRef={targetRef}
-          onDragStateChange={onDragStateChange}
-        />
-      </div>
-    );
-  };
-
   test("calls onDragStateChange with true when element is dragged more than threshold", () => {
     const mockCallback = vi.fn();
     const { getByTestId } = render(
@@ -821,33 +814,6 @@ describe("Draggable with Touch Events and LocalStorage", () => {
     localStorage.clear();
   });
 
-  const DraggableWrapperWithId = ({
-    draggableId,
-  }: {
-    draggableId?: string;
-  }) => {
-    const targetRef = useRef<HTMLDivElement>(null);
-
-    return (
-      <div>
-        <div
-          ref={targetRef}
-          data-testid="draggable-element"
-          style={{
-            position: "absolute",
-            top: "100px",
-            left: "50px",
-            width: "100px",
-            height: "100px",
-          }}
-        >
-          Drag me
-        </div>
-        <Draggable targetRef={targetRef} draggableId={draggableId} />
-      </div>
-    );
-  };
-
   test("saves position to LocalStorage when dragging with touch", () => {
     const { getByTestId } = render(
       <DraggableWrapperWithId draggableId="test-touch-draggable" />,
@@ -882,36 +848,6 @@ describe("Draggable with Touch Events and LocalStorage", () => {
 });
 
 describe("Draggable with Touch Events and onDragStateChange", () => {
-  const DraggableWrapperWithCallback = ({
-    onDragStateChange,
-  }: {
-    onDragStateChange?: (wasDragged: boolean) => void;
-  }) => {
-    const targetRef = useRef<HTMLDivElement>(null);
-
-    return (
-      <div>
-        <div
-          ref={targetRef}
-          data-testid="draggable-element"
-          style={{
-            position: "absolute",
-            top: "100px",
-            left: "50px",
-            width: "100px",
-            height: "100px",
-          }}
-        >
-          Drag me
-        </div>
-        <Draggable
-          targetRef={targetRef}
-          onDragStateChange={onDragStateChange}
-        />
-      </div>
-    );
-  };
-
   test("calls onDragStateChange with true when touch dragged beyond threshold", () => {
     const mockCallback = vi.fn();
     const { getByTestId } = render(

@@ -61,14 +61,14 @@ pnpm add react-mini-fab
 Here's a basic example of how to use the MiniFAB component:
 
 ```tsx
-import { MiniFAB } from 'react-mini-fab';
+import { MiniFAB } from "react-mini-fab";
 
-import 'react-mini-fab/style.css';
+import "react-mini-fab/style.css";
 
 function App() {
   return (
     <MiniFAB
-      onClick={() => console.log('FAB clicked!')}
+      onClick={() => console.log("FAB clicked!")}
       position="right"
       title="Help"
       ariaLabel="Open help window"
@@ -87,25 +87,25 @@ function App() {
 
 ### MiniFABProps
 
-| Prop | Type | Required | Default | Description |
-|------|------|----------|---------|-------------|
-| `onClick` | `() => void` | No | - | Callback function invoked when the button is clicked |
-| `isHide` | `boolean` | No | `false` | Controls the visibility of the button. When `true`, the button is hidden and automatically receives `disabled` and `aria-disabled` attributes for improved accessibility |
-| `title` | `string` | No | - | Tooltip text displayed when hovering over the button |
-| `ariaLabel` | `string` | **Yes** | - | Accessibility label for screen readers |
-| `backgroundColor` | `string` | **Yes** | - | Background color of the button (any valid CSS color) |
-| `color` | `string` | No | `#000000` | Color of the button text/icon (any valid CSS color) |
-| `position` | `"left" \| "right"` | No | `"left"` | Position of the button on the screen |
-| `draggableId` | `string` | No | - | Unique identifier for the draggable functionality. When provided, the vertical position is saved to localStorage |
-| `badge` | `Badge` | No | - | Badge configuration to display on the button |
-| `includeFixedClassName` | `boolean` | No | `false` | Whether to include fixed class names for custom styling purposes |
-| `children` | `React.ReactNode` | No | - | Content to be rendered inside the button (typically an icon or text) |
+| Prop                    | Type                | Required | Default   | Description                                                                                                                                                              |
+| ----------------------- | ------------------- | -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `onClick`               | `() => void`        | No       | -         | Callback function invoked when the button is clicked                                                                                                                     |
+| `isHide`                | `boolean`           | No       | `false`   | Controls the visibility of the button. When `true`, the button is hidden and automatically receives `disabled` and `aria-disabled` attributes for improved accessibility |
+| `title`                 | `string`            | No       | -         | Tooltip text displayed when hovering over the button                                                                                                                     |
+| `ariaLabel`             | `string`            | **Yes**  | -         | Accessibility label for screen readers                                                                                                                                   |
+| `backgroundColor`       | `string`            | **Yes**  | -         | Background color of the button (any valid CSS color)                                                                                                                     |
+| `color`                 | `string`            | No       | `#000000` | Color of the button text/icon (any valid CSS color)                                                                                                                      |
+| `position`              | `"left" \| "right"` | No       | `"left"`  | Position of the button on the screen                                                                                                                                     |
+| `draggableId`           | `string`            | No       | -         | Unique identifier for the draggable functionality. When provided, the vertical position is saved to localStorage                                                         |
+| `badge`                 | `Badge`             | No       | -         | Badge configuration to display on the button                                                                                                                             |
+| `includeFixedClassName` | `boolean`           | No       | `false`   | Whether to include fixed class names for custom styling purposes                                                                                                         |
+| `children`              | `React.ReactNode`   | No       | -         | Content to be rendered inside the button (typically an icon or text)                                                                                                     |
 
 ### Badge
 
-| Prop | Type | Required | Description |
-|------|------|----------|-------------|
-| `color` | `string` | **Yes** | Background color of the badge (any valid CSS color) |
+| Prop    | Type     | Required | Description                                         |
+| ------- | -------- | -------- | --------------------------------------------------- |
+| `color` | `string` | **Yes**  | Background color of the badge (any valid CSS color) |
 
 ## Examples
 
@@ -113,7 +113,7 @@ function App() {
 
 ```tsx
 <MiniFAB
-  onClick={() => console.log('Notification clicked')}
+  onClick={() => console.log("Notification clicked")}
   position="right"
   ariaLabel="Notifications"
   backgroundColor="#ff6b6b"
@@ -121,7 +121,7 @@ function App() {
   badge={{ color: "#00ff00" }}
 >
   <NotificationIcon />
-</MiniFAB>
+</MiniFAB>;
 ```
 
 ### Dynamic Position Switching
@@ -132,7 +132,9 @@ function App() {
 
   return (
     <>
-      <button onClick={() => setPosition(position === "left" ? "right" : "left")}>
+      <button
+        onClick={() => setPosition(position === "left" ? "right" : "left")}
+      >
         Toggle Position
       </button>
       <MiniFAB
@@ -157,7 +159,7 @@ function App() {
   return (
     <>
       <button onClick={() => setIsHidden(!isHidden)}>
-        {isHidden ? 'Show' : 'Hide'} FAB
+        {isHidden ? "Show" : "Hide"} FAB
       </button>
       <MiniFAB
         isHide={isHidden}
@@ -176,13 +178,13 @@ function App() {
 
 ```tsx
 <MiniFAB
-  onClick={() => console.log('Chat opened')}
+  onClick={() => console.log("Chat opened")}
   ariaLabel="Open chat"
   backgroundColor="#2ecc71"
   draggableId="chat-fab"
 >
-  <span style={{ color: '#fff', fontWeight: 'bold' }}>Chat</span>
-</MiniFAB>
+  <span style={{ color: "#fff", fontWeight: "bold" }}>Chat</span>
+</MiniFAB>;
 ```
 
 ## Accessibility
